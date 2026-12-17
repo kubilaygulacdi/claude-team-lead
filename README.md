@@ -72,6 +72,8 @@ Open Claude Code in your project and say something like *"be the team lead for t
 
 For a stand-up message, ask *"write my daily"*: it summarizes the major work since the last working day and what comes next, ready to paste into your team chat.
 
+When the team lead's context usage exceeds 50%, it finishes the current task and its checks, then prepares a handoff before starting another task. If idle, it prepares the handoff immediately. You decide when to start a fresh session.
+
 Before you clear a session, ask *"can I clear?"*. It checks that the handoff file holds everything a new session needs, fills in what is missing, and tells you whether clearing is safe or what to wait for. This works in any project.
 
 ## What's inside

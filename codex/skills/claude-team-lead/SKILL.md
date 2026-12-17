@@ -62,4 +62,9 @@ outstanding reports when starting or resuming a session.
 
 After the last worker closes, verify that the PID in `.pm/tl-notify.pid`
 still runs this notifier for this repo and pane before stopping it.
-Before suggesting `/new`, follow the installed `$handoff` skill.
+
+Follow §8 of the shared playbook for your own session. In herdr, check the
+`Context` percentage in the TL pane for the current repo and session. Ignore
+weekly quota and worker context. If usage is unavailable, use the end of
+the current task as the fallback. Use the installed `$handoff` skill before
+suggesting `/new`. Only the user starts the new session.
