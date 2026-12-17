@@ -15,6 +15,19 @@ def assemble(stage):
     for name in NAMES:
         shutil.copytree(SOURCE / "skills" / name, stage / name,
                         ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        # Plugin paths are relative to the repository. Standalone installs
+        # carry a private copy of the resources inside each skill instead.
+        entry = stage / name / "SKILL.md"
+        text = entry.read_text(encoding="utf-8")
+        for source, local in (
+            ("../../../skills/claude-team-lead/SKILL.md", "references/playbook.md"),
+            ("../../../skills/claude-team-lead/templates/HANDOFF.md", "assets/HANDOFF.md"),
+            ("../../../skills/handoff/SKILL.md", "references/checklist.md"),
+            ("../../../skills/claude-team-lead", "."),
+            ("$claude-team-lead:handoff", "$handoff"),
+        ):
+            text = text.replace(source, local)
+        entry.write_text(text, encoding="utf-8")
     lead = stage / "claude-team-lead"
     base = SHARED / "claude-team-lead"
     for folder in ("references", "templates", "scripts"):

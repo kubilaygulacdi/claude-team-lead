@@ -3,7 +3,9 @@
 import json
 import os
 from pathlib import Path
+import re
 import runpy
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -28,11 +30,62 @@ class InstallTests(unittest.TestCase):
                                 capture_output=True, text=True)
         self.assertEqual(result.returncode == 0, success, result.stderr)
 
+    def check_links(self, skill, root):
+        text = (skill / "SKILL.md").read_text(encoding="utf-8")
+        links = re.findall(r"\]\(([^)]+)\)", text)
+        self.assertTrue(links)
+        for link in links:
+            target = (skill / link).resolve()
+            self.assertIn(root.resolve(), target.parents)
+            self.assertTrue(target.is_file(), target)
+
+    def test_marketplace(self):
+        root = HERE.parent
+        catalog = json.loads((root / ".agents/plugins/marketplace.json").read_bytes())
+        plugin, = catalog["plugins"]
+        self.assertEqual(plugin["source"]["source"], "local")
+        package = root / plugin["source"]["path"]
+        manifest = json.loads((package / ".codex-plugin/plugin.json").read_bytes())
+        claude = json.loads((root / ".claude-plugin/plugin.json").read_bytes())
+        self.assertEqual(plugin["name"], manifest["name"])
+        self.assertEqual(manifest["version"], claude["version"])
+        skills = package / manifest["skills"]
+        self.assertEqual({p.parent.name for p in skills.glob("*/SKILL.md")},
+                         {"claude-team-lead", "handoff"})
+        for name in ("claude-team-lead", "handoff"):
+            self.check_links(skills / name, package)
+
+    @unittest.skipUnless(shutil.which("codex"), "requires Codex CLI")
+    def test_plugin_install(self):
+        # Test only a clean package, excluding .git and any private local files.
+        (self.home / ".codex").mkdir(parents=True)
+        package = self.home / "marketplace"
+        for folder in (".agents/plugins", ".codex-plugin", "codex/skills", "skills"):
+            shutil.copytree(HERE.parent / folder, package / folder)
+
+        def codex(*args):
+            result = subprocess.run(["codex", "plugin", *args, "--json"], cwd=self.home,
+                                    env=dict(os.environ, HOME=str(self.home),
+                                             CODEX_HOME=str(self.home / ".codex")),
+                                    capture_output=True, text=True, timeout=30)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            return json.loads(result.stdout)
+
+        codex("marketplace", "add", str(package))
+        installed = codex("add", "claude-team-lead@claude-team-lead")
+        cache = Path(installed["installedPath"])
+        for name in ("claude-team-lead", "handoff"):
+            self.check_links(cache / "codex/skills" / name, cache)
+        entry, = codex("list", "--marketplace", "claude-team-lead")["installed"]
+        self.assertTrue(entry["enabled"])
+        self.assertEqual(entry["version"], installed["version"])
+
     def test_standalone_resources(self):
         self.install()
         lead = self.skills / "claude-team-lead"
         handoff = self.skills / "handoff"
         for skill in (lead, handoff):
+            self.check_links(skill, skill)
             self.assertTrue((skill / "SKILL.md").is_file())
             self.assertTrue((skill / "agents/openai.yaml").is_file())
         for path in ("references/playbook.md", "references/herdr.md", "scripts/tl-notify.py",

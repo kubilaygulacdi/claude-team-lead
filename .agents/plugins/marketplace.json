@@ -1,0 +1,12 @@
+{
+  "name": "claude-team-lead",
+  "interface": { "displayName": "Claude Team Lead" },
+  "plugins": [
+    {
+      "name": "claude-team-lead",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Developer Tools"
+    }
+  ]
+}

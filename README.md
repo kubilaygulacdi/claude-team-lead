@@ -28,36 +28,60 @@ Nothing is built without your go, and nothing reaches `main` without your OK.
 
 ### Codex
 
-From a terminal with Git and Python 3.8+, run
+Add the GitHub marketplace once in a terminal with Codex CLI and Git.
+
+```bash
+codex plugin marketplace add kubilaygulacdi/claude-team-lead --ref main
+```
+
+Open `/plugins` in Codex, select **Team Lead** from **Claude Team Lead**
+and install it. You can also install from the terminal with
+`codex plugin add claude-team-lead@claude-team-lead`.
+
+Start a new session in your project and try either prompt.
+
+- `$claude-team-lead:claude-team-lead Plan the next change and wait for my go.`
+- `$claude-team-lead:handoff Can I start a new session with /new?`
+
+To update both skills from inside Codex CLI, run the shell command below
+and start a new session. Omit the leading `!` in a regular terminal.
+
+```text
+!codex plugin marketplace upgrade claude-team-lead
+```
+
+To run workers, start Codex in the project’s [herdr](https://herdr.dev)
+workspace. The optional notifier uses Python 3 on Linux and macOS.
+Handoff works on its own without herdr or Claude Code.
+
+<details>
+<summary>Switching from standalone skills or keeping the Python installer</summary>
+
+If you previously ran `codex/install.py`, install the plugin first. After
+confirming it appears in `codex plugin list`, move your old `claude-team-lead`
+and `handoff` directories out of `$CODEX_HOME/skills` (default
+`~/.codex/skills`) to a backup. Keep any personal edits. This avoids loading
+both copies in the next session.
+
+For standalone skills with the short names `$claude-team-lead` and
+`$handoff`, skip the plugin and use Git and Python 3.8+.
 
 ```bash
 git clone https://github.com/kubilaygulacdi/claude-team-lead.git
 python3 claude-team-lead/codex/install.py
 ```
 
-This installs `$claude-team-lead` and `$handoff` in `$CODEX_HOME/skills`
-(default `~/.codex/skills`). Each includes its own resources. You can remove
-the clone after installation. No Claude Code installation is required.
-
-Open Codex in your project and try one of these prompts.
-
-- `$claude-team-lead Plan the next change and wait for my go.`
-- `$handoff Can I start a new session with /new?`
-
-To run workers, start Codex in the project's [herdr](https://herdr.dev)
-workspace. The optional notifier runs on Linux and macOS. Handoff works
-on its own without herdr.
-
-To update from the same clone, run
+To update a standalone installation, run
 
 ```bash
 git -C claude-team-lead pull --ff-only
 python3 claude-team-lead/codex/install.py --update
 ```
 
-The installer stops if either skill already exists. With `--update` it moves
-both existing directories to a backup outside the skills folder and prints
-the path. It leaves other skills and your Codex configuration alone.
+The installer backs up existing skill directories outside the skills folder
+when you pass `--update`. It prints the backup path.
+
+</details>
 
 ### Claude Code
 

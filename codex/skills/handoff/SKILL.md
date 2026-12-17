@@ -5,11 +5,11 @@ description: Check and update the project handoff before ending a Codex session.
 
 # Handoff before /new
 
-Read [the shared handoff checklist](references/checklist.md) in full and
+Read [the shared handoff checklist](../../../skills/handoff/SKILL.md) in full and
 follow it with these substitutions.
 
 - Use `/new` for `/clear`. Only the user starts the new session.
-- Use the [bundled template](assets/HANDOFF.md) when a handoff file is missing.
+- Use the [bundled template](../../../skills/claude-team-lead/templates/HANDOFF.md) when a handoff file is missing.
   Check AGENTS.md as well as CLAUDE.md for project-specific instructions.
 - Check the actual agents, tools, background jobs and previews used here.
   For a herdr notifier, include its pane, PID, log and restart instructions.
