@@ -1,0 +1,19 @@
+{
+  "name": "claude-team-lead",
+  "version": "2.5.0",
+  "description": "Coordinate coding agents in separate Git worktrees and prepare a handoff before starting a new Codex session.",
+  "author": { "name": "Mehmet Kubilay Gülaçdı" },
+  "repository": "https://github.com/kubilaygulacdi/claude-team-lead",
+  "license": "MIT",
+  "skills": "./codex/skills/",
+  "interface": {
+    "displayName": "Team Lead",
+    "shortDescription": "Coordinate coding agents and hand off project work",
+    "developerName": "Mehmet Kubilay Gülaçdı",
+    "category": "Developer Tools",
+    "defaultPrompt": [
+      "Plan the next change and wait for my go.",
+      "Check whether this project is ready for a new session."
+    ]
+  }
+}

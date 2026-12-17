@@ -5,8 +5,9 @@ description: Lead a software project from Codex using herdr. Use when the user a
 
 # Team lead in Codex
 
-Read [the shared playbook](references/playbook.md) in full. Resolve its
-`<skill-dir>` to the directory containing this SKILL.md. Apply the Codex
+Read [the shared playbook](../../../skills/claude-team-lead/SKILL.md) in full.
+Resolve its `<skill-dir>` to `../../../skills/claude-team-lead` relative to this
+Codex SKILL.md for shared scripts, references and templates. Apply the Codex
 instructions below where they differ. Keep the owner's approval gates.
 
 ## Project rules and memory
@@ -23,7 +24,7 @@ in the project's ignored `.pm/` directory. No global config changes are needed.
 
 ## Run agents in herdr
 
-Use [the herdr instructions](references/herdr.md) from the main checkout.
+Use [the herdr instructions](../../../skills/claude-team-lead/references/herdr.md) from the main checkout.
 Use the owner's choice of Codex or Claude Code workers. If unknown, ask once
 and remember it. Give each worker a short unique name using letters, digits,
 dots, underscores and hyphens. Keep the model in the workspace label.
@@ -46,12 +47,12 @@ omit the Claude-specific sub-agent and classifier instructions in briefs.
 
 When the session supports completion notifications, use them. Otherwise,
 in a dedicated herdr pane on Linux or macOS, run the bundled notifier once
-from the main checkout before prompting workers. Replace `<skill-dir>` with
+from the main checkout before prompting workers. Replace `<codex-skill-dir>` with
 this skill's absolute directory. Check that `HERDR_PANE_ID` is your own pane.
 
 ```bash
 mkdir -p .pm
-nohup python3 "<skill-dir>/scripts/tl-notify.py" "$PWD" "$HERDR_PANE_ID" >>.pm/tl-notify.log 2>&1 </dev/null &
+nohup python3 "<codex-skill-dir>/scripts/tl-notify.py" "$PWD" "$HERDR_PANE_ID" >>.pm/tl-notify.log 2>&1 </dev/null &
 ```
 
 It sends status events for named agents under `<repo>.worktrees/` to the
@@ -66,5 +67,5 @@ still runs this notifier for this repo and pane before stopping it.
 Follow §8 of the shared playbook for your own session. In herdr, check the
 `Context` percentage in the TL pane for the current repo and session. Ignore
 weekly quota and worker context. If usage is unavailable, use the end of
-the current task as the fallback. Use the installed `$handoff` skill before
+the current task as the fallback. Use the installed `$claude-team-lead:handoff` skill before
 suggesting `/new`. Only the user starts the new session.
