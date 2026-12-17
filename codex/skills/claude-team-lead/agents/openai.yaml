@@ -1,0 +1,3 @@
+interface:
+  display_name: "Team Lead"
+  short_description: "Coordinate agents in worktrees and review PRs"
