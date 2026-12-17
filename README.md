@@ -1,6 +1,6 @@
 # claude-team-lead
 
-A [Claude Code](https://claude.com/claude-code) skill that lets one Claude session act as the **team lead (TL)** of your software project.
+Run your software project from [Claude Code](https://claude.com/claude-code) or Codex. One session acts as the **team lead (TL)** and coordinates coding agents in separate Git worktrees.
 
 You tell the TL what you want. The TL hands each task to its own coding agent, checks the result and merges it. You only make the decisions.
 
@@ -21,10 +21,45 @@ Nothing is built without your go, and nothing reaches `main` without your OK.
 - **The right model for each task:** the strongest model for risky or tricky work, a cheaper one for small edits and lookups. Each agent's name shows its model, so you always see which one is working.
 - **Review on every change:** each pull request is checked before it is merged; the risky ones are checked twice.
 - **A clean history:** one commit per pull request, tagged releases.
-- **Works with any setup:** Claude Code's built-in sub-agents, or terminal tools such as herdr and tmux if you want to watch the agents work.
+- **Watch agents work.** A Codex lead runs Codex or Claude Code workers in herdr. A Claude Code lead can use built-in agents, herdr or tmux.
 - **Picks up where it left off:** a handoff file lets a new session continue the project.
 
 ## Install
+
+### Codex
+
+From a terminal with Git and Python 3.8+, run
+
+```bash
+git clone https://github.com/kubilaygulacdi/claude-team-lead.git
+python3 claude-team-lead/codex/install.py
+```
+
+This installs `$claude-team-lead` and `$handoff` in `$CODEX_HOME/skills`
+(default `~/.codex/skills`). Each includes its own resources. You can remove
+the clone after installation. No Claude Code installation is required.
+
+Open Codex in your project and try one of these prompts.
+
+- `$claude-team-lead Plan the next change and wait for my go.`
+- `$handoff Can I start a new session with /new?`
+
+To run workers, start Codex in the project's [herdr](https://herdr.dev)
+workspace. The optional notifier runs on Linux and macOS. Handoff works
+on its own without herdr.
+
+To update from the same clone, run
+
+```bash
+git -C claude-team-lead pull --ff-only
+python3 claude-team-lead/codex/install.py --update
+```
+
+The installer stops if either skill already exists. With `--update` it moves
+both existing directories to a backup outside the skills folder and prints
+the path. It leaves other skills and your Codex configuration alone.
+
+### Claude Code
 
 ```
 /plugin marketplace add kubilaygulacdi/claude-team-lead
@@ -32,8 +67,6 @@ Nothing is built without your go, and nothing reaches `main` without your OK.
 ```
 
 Update later with `/plugin marketplace update claude-team-lead`.
-
-## Use
 
 Open Claude Code in your project and say something like *"be the team lead for this project"*. The first time, it asks a few questions and sets the repo up. After that you just talk to it.
 
@@ -43,6 +76,7 @@ Before you clear a session, ask *"can I clear?"*. It checks that the handoff fil
 
 ## What's inside
 
+- `codex/` contains the Codex installer, skill instructions and herdr notifier.
 - `skills/claude-team-lead/SKILL.md`: the playbook the TL follows.
 - `skills/daily/SKILL.md`: writes your daily stand-up message (yesterday / today) for the current project.
 - `skills/handoff/SKILL.md`: before a `/clear`, checks the handoff file and says whether clearing is safe.
@@ -52,7 +86,7 @@ Before you clear a session, ask *"can I clear?"*. It checks that the handoff fil
 
 ## Requirements
 
-Claude Code, `git` and the GitHub CLI (`gh`). Optional: herdr or tmux; `python3` and `openssl` for the GitHub bot script.
+Use Codex or Claude Code with Git and the GitHub CLI (`gh`) for the pull request workflow. The optional GitHub bot script uses Python 3 and OpenSSL.
 
 ## License
 
