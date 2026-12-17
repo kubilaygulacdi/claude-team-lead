@@ -1,6 +1,6 @@
 ---
 name: claude-team-lead
-description: Domain-independent playbook for running a software project as a team lead (TL) agent that leads coding agents, one per task in its own git worktree (any harness: built-in sub-agents or a terminal multiplexer) — the lead talks to the TL in chat, the TL opens one agent per task in its own git worktree with a brief, reviews the PR and squash-merges it into the integration branch (`dev`); `dev` → `main` only with the lead's OK. Agents write GitHub text through the lead's GitHub App bot. Use when the user asks you to act as project manager / team lead / orchestrator for a project, to set up this multi-agent workflow in a new repo, or to "use the same orchestration as the other project".
+description: "Domain-independent playbook for running a software project as a team lead (TL) agent that leads coding agents, one per task in its own git worktree (any harness: built-in sub-agents or a terminal multiplexer) — the lead talks to the TL in chat, the TL opens one agent per task in its own git worktree with a brief, reviews the PR and squash-merges it into the integration branch (`dev`); `dev` → `main` only with the lead's OK. Agents write GitHub text through the lead's GitHub App bot. Use when the user asks you to act as project manager / team lead / orchestrator for a project, to set up this multi-agent workflow in a new repo, or to \"use the same orchestration as the other project\"."
 ---
 
 # Claude team lead playbook
@@ -96,10 +96,14 @@ New machine or repo: the lead creates the App (GitHub → Settings → Developer
 
 ## 8. TL context
 
+- **Hand off your own TL session after the current task finishes.** Check your own context usage at session start, after each batch of agent reports and before large reads or a long task. Once usage exceeds 50%, mark the handoff pending. If idle, run the `handoff` skill immediately. If work is in progress, finish it first, including pending agent results, checks and reporting for that task. Then run `handoff` before starting another task, without waiting for the lead to ask.
+  - While work is in progress, preserve decisions and outstanding steps on disk and keep tool output small, especially on a compaction warning. Keep working through the task. Defer the reset suggestion until it is complete. If usage is unavailable, use the end of the current task as the fallback. This rule governs the TL's own session only.
+  - First save decisions, open work and the next action to `.pm/HANDOFF.md`. Then verify the current state with bounded output. Include how a fresh TL can recover pending agent results and reconnect notifications. Keep active agents running.
+  - Tell the lead whether a reset is safe and give a restart prompt. Only the lead resets the session. If work continues, refresh the handoff whenever state changes. After a reset or compaction, read the handoff and reconcile it with live agents before dispatching work.
 - Keep `<repo>/.pm/HANDOFF.md` current (`templates/HANDOFF.md`): session-start steps, running agents, what's next, pending lead questions. A fresh TL reads it first.
   - It holds **this repo's work only**. Changes or caveats that belong to another repo (a service you call, a sibling project) are told to the lead in chat and not tracked here; that repo's own TL context tracks them. This repo's contract with the other side (what we send, what we expect back) stays.
 - Lead preferences and rules go into memory immediately; durable project knowledge goes into the area READMEs (agents write it), not into a diary.
-- Suggest `/clear` at natural breaks (after a merge wave). Before it, and whenever the lead asks whether they can clear, run the `handoff` skill: it brings the handoff file up to date and says whether clearing is safe now.
+- Suggest `/clear` only at a natural break after the current task is complete. Before it, and whenever the lead asks whether they can clear, run the `handoff` skill: it brings the handoff file up to date and says whether clearing is safe now.
 - On a small machine keep about 3 agents + one dev server at a time and builds one at a time; check `free -m` before opening more.
 
 ## 9. Setup for a new project
