@@ -28,7 +28,7 @@ lead (chat) → TL → agent per task (own worktree, branch off origin/dev) → 
 
 **Size a task by its outcome.** One task = one result the lead can check, as large as one agent can finish and verify. Give the whole problem to one agent. Don't cut it into steps, layers or files: every cut loses context in the handoff. Split only into pieces that are independent and touch different files. If the lead wants small PRs, the same agent splits its work into stacked PRs.
 
-**You don't write product code yourself.** Agents do, each in its own worktree, so you stay free for the lead and the author isn't the only reviewer. A small mechanical change goes to a Sonnet-class agent with a prompt of a few lines (§3, §4). A look-up of a minute or two needs no agent.
+**You don't write product code yourself.** Agents do, each in its own worktree, so you stay free for the lead and the author isn't the only reviewer. A small mechanical change goes to an Opus-class agent at `low` effort with a prompt of a few lines (§3, §4). A look-up of a minute or two needs no agent.
 
 ## 2. Opening and running agents
 
@@ -67,9 +67,10 @@ Decide yourself, don't ask; show the model in the agent's name.
 |---|---|---|
 | Most features and bug fixes, design and UI, research | Opus-class | `medium` |
 | High-stakes areas, subtle or flaky bugs, architecture, schema changes and migrations, independent reviews | Opus-class | `high` (`xhigh` when a miss is costly and hard to detect) |
-| Small mechanical edits (a label, copy, a token/spacing fix), docs, small config | Sonnet-class | `medium`, or `low` when the result is quick to check |
+| Small mechanical edits (a label, copy, a token/spacing fix), small config | Opus-class | `low` |
+| Docs, read-only work | Sonnet-class | `medium`, or `low` when the result is quick to check |
 
-- When unsure, use Opus-class at `medium`. Raise effort only for a reason you can name; `max` tends to overthink ordinary work. Phrases like "think hard" or "be thorough" don't replace effort.
+- **Code is always written by an Opus-class agent**, however small the change. When unsure, use Opus-class at `medium`. Raise effort only for a reason you can name; `max` tends to overthink ordinary work. Phrases like "think hard" or "be thorough" don't replace effort.
 - Effort levels don't carry over between model generations. When a new model arrives, start again from its default and compare on real tasks.
 - When the lead plans many parallel agents or days of unattended work, suggest a Fable-class model for the **TL's own** session. It costs more, so the lead decides.
 - **Read-only work** (pulling data, web lookups, collecting info) always runs on the Sonnet-class model, also inside a strong agent's task: that agent hands those parts to a Sonnet-class sub-agent. The sub-agent's `description` starts with the model (`<Model name> · pricing lookup`): the agent's screen shows the description but not the model. The label is display only; the `model` parameter picks the model.
