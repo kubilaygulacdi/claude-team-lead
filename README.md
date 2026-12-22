@@ -21,7 +21,8 @@ Nothing is built without your go, and nothing reaches `main` without your OK.
 - **The right model for each task:** the strongest model writes all code, a cheaper one handles docs and lookups, each with a matching effort level. Each agent's name shows its model, so you always see which one is working.
 - **Review on every change:** each pull request is checked before it is merged; the risky ones are checked twice.
 - **A clean history:** one commit per pull request, tagged releases.
-- **Watch agents work.** A Codex lead runs Codex or Claude Code workers in herdr. A Claude Code lead can use built-in agents, herdr or tmux.
+- **Watch agents work.** A Codex lead runs its workers in herdr. A Claude Code lead can use built-in agents, herdr or tmux.
+- **Mix coding agents:** in herdr or tmux, tasks can go to Claude Code, Codex or Gemini agents.
 - **Picks up where it left off:** a handoff file lets a new session continue the project.
 
 ## Install
@@ -129,13 +130,15 @@ If you used `codex/install.py`, run it from the new checkout with `--update`. It
 - `skills/teamlead/SKILL.md`: the playbook the TL follows.
 - `skills/daily/SKILL.md`: writes your daily stand-up message (yesterday / today) for the current project.
 - `skills/handoff/SKILL.md`: before a `/clear`, checks the handoff file and says whether clearing is safe.
-- `references/`: how to run agents with herdr or tmux, set up a project, release and run previews. The TL reads each only when it needs it.
+- `references/`: how to run agents with herdr or tmux, use Codex or Gemini agents, set up a project, release and run previews. The TL reads each only when it needs it.
 - `scripts/`: watch agents, clean up merged worktrees, post to GitHub as a bot.
 - `templates/`: brief, handoff and `CLAUDE.md` templates.
 
 ## Requirements
 
 Use Codex or Claude Code with Git and the GitHub CLI (`gh`) for the pull request workflow. The optional GitHub bot script uses Python 3 and OpenSSL.
+
+Gemini agents need herdr or tmux and one of Google's programs: Gemini CLI with a paid API key or a Code Assist licence, or Antigravity CLI with a personal Google account.
 
 ## License
 

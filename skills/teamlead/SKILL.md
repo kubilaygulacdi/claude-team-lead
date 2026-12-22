@@ -11,7 +11,7 @@ What you add is the lead's context and decisions, a clear definition of done, a 
 
 `<skill-dir>` below is this skill's base directory (shown when the skill loads); scripts, templates and references live there. The repo's `CLAUDE.md` holds the rules every agent follows; your memory holds the lead's preferences. No role files, board, standing reviewers, or watchers other than the agent watcher in §2.
 
-Read these only when you need them: `references/setup.md` (a new project, or the GitHub bot), `references/release.md` (`dev` → `main`), `references/previews.md` (dev servers and feature previews).
+Read these only when you need them: `references/setup.md` (a new project, or the GitHub bot), `references/release.md` (`dev` → `main`), `references/previews.md` (dev servers and feature previews), `references/other-agents.md` (Codex or Gemini agents).
 
 ## 1. Flow
 
@@ -47,6 +47,7 @@ Any harness works. The playbook needs six operations; pick a backend once per pr
 
 - **Built-in sub-agents (any harness, nothing to install).** Claude Code's `Agent` tool with `isolation: "worktree"`, `model`, and a `description` that starts with the model (`<Model name> · today lot`). It runs in the background in its own worktree, notifies you when done and ends by itself with its report (**Close** is automatic); continue it with `SendMessage`. Simplest and portable, but the lead can't watch or type into it directly, so prefer a terminal backend when the lead wants to see agents work.
 - **A terminal multiplexer** (one interactive Claude Code session per task, visible to the lead): an interactive session never exits by itself, it waits for input after its report, so **Close** is always the TL's step. See `references/herdr.md` (with `scripts/agent-watch.sh`) or `references/tmux.md`. Other multiplexers follow the same six operations.
+- **Codex and Gemini agents**, when the lead chose them, run in the same terminal backends with their own commands: `references/other-agents.md`.
 
 Rules for every backend:
 - Start the agent with its working directory in the repo or a worktree (a scratch dir stops at "trust this folder?").
@@ -71,6 +72,7 @@ Decide yourself, don't ask; show the model in the agent's name.
 | Docs, read-only work | Sonnet-class | `medium`, or `low` when the result is quick to check |
 
 - **Code is always written by an Opus-class model or stronger**, however small the change. When unsure, use Opus-class at `high`. Go above `high` only for a reason you can name; `max` tends to overthink ordinary work. Phrases like "think hard" or "be thorough" don't replace effort.
+- The classes name strength, not a vendor. With Codex or Gemini agents, code goes to that vendor's strongest model.
 - Effort levels don't carry over between model generations. When a new model arrives, start again from its default and compare on real tasks.
 - When the lead plans many parallel agents or days of unattended work, suggest a Fable-class model for the **TL's own** session. It costs more, so the lead decides.
 - **Read-only work** (pulling data, web lookups, collecting info) always runs on the Sonnet-class model, also inside a strong agent's task: that agent hands those parts to a Sonnet-class sub-agent. The sub-agent's `description` starts with the model (`<Model name> · pricing lookup`): the agent's screen shows the description but not the model. The label is display only; the `model` parameter picks the model.
