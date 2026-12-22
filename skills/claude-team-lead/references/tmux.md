@@ -4,7 +4,7 @@ The six operations of SKILL.md §2 with plain tmux, one window per agent in the 
 
 | Operation | Command |
 |---|---|
-| Open | `git fetch -q origin && git -C <repo> worktree add -b <feat/slug> ../<repo>.worktrees/<slug> origin/dev` (or `--detach` for reviews/research) → `tmux new-window -d -n "<name> · <Model name>" -c ../<repo>.worktrees/<slug> "claude --model <model-id> --permission-mode auto"` |
+| Open | `git fetch -q origin && git -C <repo> worktree add -b <feat/slug> ../<repo>.worktrees/<slug> origin/dev` (or `--detach` for reviews/research) → `tmux new-window -d -n "<name> · <Model name>" -c ../<repo>.worktrees/<slug> "claude --model <model-id> --effort <level> --permission-mode auto"` |
 | Name | the window name carries the model |
 | Prompt | `tmux send-keys -t "<window>" -l "<text>"` then `tmux send-keys -t "<window>" Enter` (wait a few seconds after Open so Claude is ready) |
 | Read | `tmux capture-pane -p -t "<window>" -S -200` |

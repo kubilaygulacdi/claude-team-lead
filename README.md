@@ -2,12 +2,12 @@
 
 Run your software project from [Claude Code](https://claude.com/claude-code) or Codex. One session acts as the **team lead (TL)** and coordinates coding agents in separate Git worktrees.
 
-You tell the TL what you want. The TL hands each task to its own coding agent, checks the result and merges it. You only make the decisions.
+You tell the TL what you want. The TL hands each task to its own coding agent, checks the result and merges it. Changes of a few lines it makes itself, through the same pull request. You only make the decisions.
 
 ## How it works
 
 1. You describe a task in chat.
-2. The TL writes a short brief and starts a coding agent for it, in its own git worktree and branch.
+2. The TL writes a short brief and starts a coding agent for it, in its own git worktree and branch. The brief states the outcome, the limits and how to check the result; the agent decides how to build it.
 3. The agent does the work and opens a pull request.
 4. The TL reviews the pull request. Risky changes (security, money, data, public APIs) also get a second, independent review.
 5. The TL merges it into `dev`. You check `dev`.
@@ -18,7 +18,7 @@ Nothing is built without your go, and nothing reaches `main` without your OK.
 ## Why use it
 
 - **Parallel work without chaos:** every task runs in its own worktree, so several agents can work at once.
-- **The right model for each task:** the strongest model for risky or tricky work, a cheaper one for small edits and lookups. Each agent's name shows its model, so you always see which one is working.
+- **The right model for each task:** the strongest model for risky or tricky work, a cheaper one for small edits and data collection, each with a matching effort level. Each agent's name shows its model, so you always see which one is working.
 - **Review on every change:** each pull request is checked before it is merged; the risky ones are checked twice.
 - **A clean history:** one commit per pull request, tagged releases.
 - **Watch agents work.** A Codex lead runs Codex or Claude Code workers in herdr. A Claude Code lead can use built-in agents, herdr or tmux.
@@ -96,7 +96,7 @@ Open Claude Code in your project and say something like *"be the team lead for t
 
 For a stand-up message, ask *"write my daily"*: it summarizes the major work since the last working day and what comes next, ready to paste into your team chat.
 
-When the team lead's context usage exceeds 50%, it finishes the current task and its checks, then prepares a handoff before starting another task. If idle, it prepares the handoff immediately. You decide when to start a fresh session.
+When a task ends and the team lead's context usage is above 50%, it prepares a handoff before starting another task. You decide when to start a fresh session.
 
 Before you clear a session, ask *"can I clear?"*. It checks that the handoff file holds everything a new session needs, fills in what is missing, and tells you whether clearing is safe or what to wait for. This works in any project.
 
@@ -106,7 +106,7 @@ Before you clear a session, ask *"can I clear?"*. It checks that the handoff fil
 - `skills/claude-team-lead/SKILL.md`: the playbook the TL follows.
 - `skills/daily/SKILL.md`: writes your daily stand-up message (yesterday / today) for the current project.
 - `skills/handoff/SKILL.md`: before a `/clear`, checks the handoff file and says whether clearing is safe.
-- `references/`: how to run agents with herdr or tmux.
+- `references/`: how to run agents with herdr or tmux, set up a project, release and run previews. The TL reads each only when it needs it.
 - `scripts/`: watch agents, clean up merged worktrees, post to GitHub as a bot.
 - `templates/`: brief, handoff and `CLAUDE.md` templates.
 
