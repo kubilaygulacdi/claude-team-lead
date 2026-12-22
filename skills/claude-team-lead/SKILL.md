@@ -65,12 +65,12 @@ Decide yourself, don't ask; show the model in the agent's name.
 
 | Work | Model | Effort |
 |---|---|---|
-| Most features and bug fixes, design and UI, research | Opus-class | `medium` |
+| Features and bug fixes, design and UI, research | Opus-class | `high` |
 | High-stakes areas, subtle or flaky bugs, architecture, schema changes and migrations, independent reviews | Opus-class | `high` (`xhigh` when a miss is costly and hard to detect) |
 | Small mechanical edits and small config that you don't make yourself (§1) | Opus-class | `low` |
 | Docs, read-only work | Sonnet-class | `medium`, or `low` when the result is quick to check |
 
-- **Code is always written by an Opus-class model or stronger**, however small the change. When unsure, use Opus-class at `medium`. Raise effort only for a reason you can name; `max` tends to overthink ordinary work. Phrases like "think hard" or "be thorough" don't replace effort.
+- **Code is always written by an Opus-class model or stronger**, however small the change. When unsure, use Opus-class at `high`. Go above `high` only for a reason you can name; `max` tends to overthink ordinary work. Phrases like "think hard" or "be thorough" don't replace effort.
 - Effort levels don't carry over between model generations. When a new model arrives, start again from its default and compare on real tasks.
 - When the lead plans many parallel agents or days of unattended work, suggest a Fable-class model for the **TL's own** session. It costs more, so the lead decides.
 - **Read-only work** (pulling data, web lookups, collecting info) always runs on the Sonnet-class model, also inside a strong agent's task: that agent hands those parts to a Sonnet-class sub-agent. The sub-agent's `description` starts with the model (`<Model name> · pricing lookup`): the agent's screen shows the description but not the model. The label is display only; the `model` parameter picks the model.
