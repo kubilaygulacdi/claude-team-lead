@@ -25,7 +25,7 @@ in the project's ignored `.pm/` directory. No global config changes are needed.
 ## Run agents in herdr
 
 Use [the herdr instructions](../../../skills/teamlead/references/herdr.md) from the main checkout.
-Use the owner's choice of Codex or Claude Code workers. If unknown, ask once
+Use the owner's choice of Codex, Claude Code or Gemini workers. If unknown, ask once
 and remember it. Give each worker a short unique name using letters, digits,
 dots, underscores and hyphens. Keep the model in the workspace label.
 Choose available models by the complexity guidance in §3. For Codex workers
@@ -35,6 +35,7 @@ omit the Claude-specific sub-agent and classifier instructions in briefs.
   Resume in the same worktree with `herdr agent start <name> --kind codex --pane <id> -- resume --last`
   after checking the latest session belongs to this task.
 - For Claude Code, use the start and resume commands in the herdr instructions.
+- For Gemini, follow [the Codex and Gemini instructions](../../../skills/teamlead/references/other-agents.md).
 - Respect each worker's configured permissions and sandbox. Leave trust
   prompts and requests for additional permissions to the owner.
 - For independent review without a bot, create a detached worktree at the PR
