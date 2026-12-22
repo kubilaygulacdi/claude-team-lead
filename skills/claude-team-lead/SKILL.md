@@ -65,14 +65,14 @@ Decide yourself, don't ask; show the model in the agent's name.
 
 | Work | Model | Effort |
 |---|---|---|
-| Most features and bug fixes, design and UI, research | Opus-class | `medium` |
+| Most features and bug fixes, design and UI, research that weighs options and recommends | Opus-class | `medium` |
 | High-stakes areas, subtle or flaky bugs, architecture, schema changes and migrations, independent reviews | Opus-class | `high` (`xhigh` when a miss is costly and hard to detect) |
-| Small mechanical edits, docs, small config, collecting data | Sonnet-class | `medium`, or `low` when the result is quick to check |
+| Small mechanical edits, docs, small config, all read-only work | Sonnet-class | `medium`, or `low` when the result is quick to check |
 
 - When unsure, use Opus-class at `medium`. Raise effort only for a reason you can name; `max` tends to overthink ordinary work. Phrases like "think hard" or "be thorough" don't replace effort.
 - Effort levels don't carry over between model generations. When a new model arrives, start again from its default and compare on real tasks.
 - When the lead plans many parallel agents or days of unattended work, suggest a Fable-class model for the **TL's own** session. It costs more, so the lead decides.
-- Inside its task, an agent hands reading to a cheaper sub-agent only when it is a large, independent piece, such as a survey across many files or sites; a handful of reads it does itself, because each sub-agent has to rebuild the context. The sub-agent's `description` starts with the model (`<Model name> · pricing lookup`): the agent's screen shows the description but not the model. The label is display only; the `model` parameter picks the model.
+- **Read-only work** (pulling data, web look-ups, collecting or finding information) always runs on a Sonnet-class model, because that is enough for it. This holds inside an Opus-class agent's task too: the agent hands those parts to a Sonnet sub-agent, with related look-ups together in one, and judges the results itself. Reading the code it is about to change is part of its own work, not a look-up. The sub-agent's `description` starts with the model (`<Model name> · pricing lookup`): the agent's screen shows the description but not the model. The label is display only; the `model` parameter picks the model.
 
 ## 4. Briefs
 

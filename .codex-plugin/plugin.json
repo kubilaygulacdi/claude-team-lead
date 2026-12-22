@@ -1,6 +1,6 @@
 {
   "name": "claude-team-lead",
-  "version": "2.6.0",
+  "version": "2.6.1",
   "description": "Coordinate coding agents in separate Git worktrees and prepare a handoff before starting a new Codex session.",
   "author": { "name": "Mehmet Kubilay Gülaçdı" },
   "repository": "https://github.com/kubilaygulacdi/claude-team-lead",
