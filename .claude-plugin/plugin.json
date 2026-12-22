@@ -1,11 +1,11 @@
 {
-  "name": "claude-team-lead",
-  "version": "2.6.5",
-  "description": "A domain-independent team lead (TL) playbook for Claude Code: lead coding agents, one per task in its own git worktree (any harness), PR review and merge gates.",
+  "name": "teamlead",
+  "version": "3.0.0",
+  "description": "A domain-independent team lead (TL) playbook for Claude Code and Codex: lead coding agents, one per task in its own git worktree (any harness), PR review and merge gates.",
   "author": {
     "name": "Mehmet Kubilay Gülaçdı"
   },
-  "repository": "https://github.com/kubilaygulacdi/claude-team-lead",
+  "repository": "https://github.com/kubilaygulacdi/teamlead",
   "license": "MIT",
   "keywords": [
     "claude-code",

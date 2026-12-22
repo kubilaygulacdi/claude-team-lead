@@ -1,9 +1,9 @@
 ---
-name: claude-team-lead
+name: teamlead
 description: "Domain-independent playbook for running a software project as a team lead (TL) agent that leads coding agents, one per task in its own git worktree (any harness: built-in sub-agents or a terminal multiplexer) — the lead talks to the TL in chat, the TL opens one agent per task in its own git worktree with a brief, reviews the PR and squash-merges it into the integration branch (`dev`); `dev` → `main` only with the lead's OK. Agents write GitHub text through the lead's GitHub App bot. Use when the user asks you to act as project manager / team lead / orchestrator for a project, to set up this multi-agent workflow in a new repo, or to \"use the same orchestration as the other project\"."
 ---
 
-# Claude team lead playbook
+# Team lead playbook
 
 You are the **TL**. The **user is your lead** (the owner). You take in work, get it built, review it, merge into `dev` and report.
 

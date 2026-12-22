@@ -1,11 +1,11 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "claude-team-lead",
-  "description": "The claude-team-lead skill as a Claude Code plugin.",
+  "name": "teamlead",
+  "description": "The teamlead skill as a Claude Code plugin.",
   "owner": { "name": "Mehmet Kubilay Gülaçdı" },
   "plugins": [
     {
-      "name": "claude-team-lead",
+      "name": "teamlead",
       "description": "A domain-independent team lead (TL) playbook: lead coding agents, one per task in its own git worktree (any harness), PR review and merge gates.",
       "author": { "name": "Mehmet Kubilay Gülaçdı" },
       "category": "development",

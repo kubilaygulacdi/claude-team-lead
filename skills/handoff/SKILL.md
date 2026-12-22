@@ -12,7 +12,7 @@ You can't run `/clear` yourself. The lead runs it after your verdict.
 ## 1. Find the handoff file
 
 - Look in this order: `.pm/HANDOFF.md` (the team-lead convention), then `HANDOFF.md` at the repo root, then whatever the project's `CLAUDE.md` names.
-- If there is none, create `.pm/HANDOFF.md` from `../claude-team-lead/templates/HANDOFF.md` (relative to this skill's directory), and make sure `.pm/` is gitignored.
+- If there is none, create `.pm/HANDOFF.md` from `../teamlead/templates/HANDOFF.md` (relative to this skill's directory), and make sure `.pm/` is gitignored.
 - Read the file fully before checking it.
 
 ## 2. Collect the current state

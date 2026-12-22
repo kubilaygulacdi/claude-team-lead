@@ -14,7 +14,7 @@ from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 if os.name == "posix":
-    NOTIFY = runpy.run_path(str(HERE / "skills/claude-team-lead/scripts/tl-notify.py"))
+    NOTIFY = runpy.run_path(str(HERE / "skills/teamlead/scripts/tl-notify.py"))
 
 
 class InstallTests(unittest.TestCase):
@@ -51,8 +51,8 @@ class InstallTests(unittest.TestCase):
         self.assertEqual(manifest["version"], claude["version"])
         skills = package / manifest["skills"]
         self.assertEqual({p.parent.name for p in skills.glob("*/SKILL.md")},
-                         {"claude-team-lead", "handoff"})
-        for name in ("claude-team-lead", "handoff"):
+                         {"teamlead", "handoff"})
+        for name in ("teamlead", "handoff"):
             self.check_links(skills / name, package)
 
     @unittest.skipUnless(shutil.which("codex"), "requires Codex CLI")
@@ -72,17 +72,17 @@ class InstallTests(unittest.TestCase):
             return json.loads(result.stdout)
 
         codex("marketplace", "add", str(package))
-        installed = codex("add", "claude-team-lead@claude-team-lead")
+        installed = codex("add", "teamlead@teamlead")
         cache = Path(installed["installedPath"])
-        for name in ("claude-team-lead", "handoff"):
+        for name in ("teamlead", "handoff"):
             self.check_links(cache / "codex/skills" / name, cache)
-        entry, = codex("list", "--marketplace", "claude-team-lead")["installed"]
+        entry, = codex("list", "--marketplace", "teamlead")["installed"]
         self.assertTrue(entry["enabled"])
         self.assertEqual(entry["version"], installed["version"])
 
     def test_standalone_resources(self):
         self.install()
-        lead = self.skills / "claude-team-lead"
+        lead = self.skills / "teamlead"
         handoff = self.skills / "handoff"
         for skill in (lead, handoff):
             self.check_links(skill, skill)
@@ -100,11 +100,22 @@ class InstallTests(unittest.TestCase):
         old.mkdir(parents=True)
         (old / "notes").write_text("personal")
         self.install(success=False)
-        self.assertFalse((self.skills / "claude-team-lead").exists())
+        self.assertFalse((self.skills / "teamlead").exists())
         self.install("--update")
         backup, = self.home.glob("team-lead-backup-*")
         self.assertEqual((backup / "handoff/notes").read_text(), "personal")
         self.assertTrue((old / "SKILL.md").exists())
+
+    def test_old_name_is_backed_up(self):
+        old = self.skills / "claude-team-lead"
+        old.mkdir(parents=True)
+        (old / "notes").write_text("personal")
+        self.install(success=False)
+        self.install("--update")
+        backup, = self.home.glob("team-lead-backup-*")
+        self.assertEqual((backup / "claude-team-lead/notes").read_text(), "personal")
+        self.assertFalse(old.exists())
+        self.assertTrue((self.skills / "teamlead/SKILL.md").exists())
 
 
 @unittest.skipUnless(os.name == "posix", "herdr notifier is for Linux and macOS")

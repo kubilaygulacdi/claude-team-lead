@@ -8,7 +8,8 @@ from tempfile import TemporaryDirectory, mkdtemp
 
 SOURCE = Path(__file__).resolve().parent
 SHARED = SOURCE.parent / "skills"
-NAMES = ("claude-team-lead", "handoff")
+NAMES = ("teamlead", "handoff")
+OLD_NAMES = ("claude-team-lead",)  # before 3.0.0
 
 
 def assemble(stage):
@@ -20,16 +21,16 @@ def assemble(stage):
         entry = stage / name / "SKILL.md"
         text = entry.read_text(encoding="utf-8")
         for source, local in (
-            ("../../../skills/claude-team-lead/SKILL.md", "references/playbook.md"),
-            ("../../../skills/claude-team-lead/templates/HANDOFF.md", "assets/HANDOFF.md"),
+            ("../../../skills/teamlead/SKILL.md", "references/playbook.md"),
+            ("../../../skills/teamlead/templates/HANDOFF.md", "assets/HANDOFF.md"),
             ("../../../skills/handoff/SKILL.md", "references/checklist.md"),
-            ("../../../skills/claude-team-lead", "."),
-            ("$claude-team-lead:handoff", "$handoff"),
+            ("../../../skills/teamlead", "."),
+            ("$teamlead:handoff", "$handoff"),
         ):
             text = text.replace(source, local)
         entry.write_text(text, encoding="utf-8")
-    lead = stage / "claude-team-lead"
-    base = SHARED / "claude-team-lead"
+    lead = stage / "teamlead"
+    base = SHARED / "teamlead"
     for folder in ("references", "templates", "scripts"):
         shutil.copytree(base / folder, lead / folder, dirs_exist_ok=True)
     shutil.copyfile(base / "SKILL.md", lead / "references/playbook.md")
@@ -49,7 +50,7 @@ def main():
     skills = home / "skills"
     skills.mkdir(parents=True, exist_ok=True)
     existing = []
-    for name in NAMES:
+    for name in NAMES + OLD_NAMES:
         dest = skills / name
         if dest.is_symlink() or (dest.exists() and not dest.is_dir()):
             parser.error(f"Refusing to replace {dest}")
