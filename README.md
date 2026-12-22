@@ -2,7 +2,7 @@
 
 Run your software project from [Claude Code](https://claude.com/claude-code) or Codex. One session acts as the **team lead (TL)** and coordinates coding agents in separate Git worktrees.
 
-You tell the TL what you want. The TL hands each task to its own coding agent, checks the result and merges it. You only make the decisions.
+You tell the TL what you want. The TL hands each task to its own coding agent, checks the result and merges it. Changes of a few lines it makes itself, through the same pull request. You only make the decisions.
 
 ## How it works
 
