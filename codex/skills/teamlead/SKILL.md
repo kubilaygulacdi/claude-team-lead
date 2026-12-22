@@ -1,12 +1,12 @@
 ---
-name: claude-team-lead
+name: teamlead
 description: Lead a software project from Codex using herdr. Use when the user asks to set up or run a team of coding agents, assign work in separate Git worktrees, review their PRs, and coordinate merges.
 ---
 
 # Team lead in Codex
 
-Read [the shared playbook](../../../skills/claude-team-lead/SKILL.md) in full.
-Resolve its `<skill-dir>` to `../../../skills/claude-team-lead` relative to this
+Read [the shared playbook](../../../skills/teamlead/SKILL.md) in full.
+Resolve its `<skill-dir>` to `../../../skills/teamlead` relative to this
 Codex SKILL.md for shared scripts, references and templates. Apply the Codex
 instructions below where they differ. Keep the owner's approval gates.
 
@@ -24,7 +24,7 @@ in the project's ignored `.pm/` directory. No global config changes are needed.
 
 ## Run agents in herdr
 
-Use [the herdr instructions](../../../skills/claude-team-lead/references/herdr.md) from the main checkout.
+Use [the herdr instructions](../../../skills/teamlead/references/herdr.md) from the main checkout.
 Use the owner's choice of Codex or Claude Code workers. If unknown, ask once
 and remember it. Give each worker a short unique name using letters, digits,
 dots, underscores and hyphens. Keep the model in the workspace label.
@@ -67,5 +67,5 @@ still runs this notifier for this repo and pane before stopping it.
 Follow §6 of the shared playbook for your own session. In herdr, check the
 `Context` percentage in the TL pane for the current repo and session. Ignore
 weekly quota and worker context. If usage is unavailable, use the end of
-the current task as the fallback. Use the installed `$claude-team-lead:handoff` skill before
+the current task as the fallback. Use the installed `$teamlead:handoff` skill before
 suggesting `/new`. Only the user starts the new session.

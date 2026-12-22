@@ -9,7 +9,7 @@ Read [the shared handoff checklist](../../../skills/handoff/SKILL.md) in full an
 follow it with these substitutions.
 
 - Use `/new` for `/clear`. Only the user starts the new session.
-- Use the [bundled template](../../../skills/claude-team-lead/templates/HANDOFF.md) when a handoff file is missing.
+- Use the [bundled template](../../../skills/teamlead/templates/HANDOFF.md) when a handoff file is missing.
   Check AGENTS.md as well as CLAUDE.md for project-specific instructions.
 - Check the actual agents, tools, background jobs and previews used here.
   For a herdr notifier, include its pane, PID, log and restart instructions.
